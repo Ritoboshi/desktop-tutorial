@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="轻算，一个可离线使用、支持键盘和计算历史的日常计算器。"
+    />
+    <meta name="theme-color" content="#173f39" />
+    <title>轻算 · 日常计算器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow--one" aria-hidden="true"></div>
+    <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <header class="hero">
+        <div class="brand" aria-label="轻算">
+          <span class="brand-mark" aria-hidden="true">=</span>
+          <span class="brand-copy">
+            <strong>轻算</strong>
+            <small>LIGHT CALC</small>
+          </span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">GITHUB × CODEX · 第一个项目</p>
+          <h1>把每一次计算，<br />都记得清清楚楚。</h1>
+          <p class="lead">零依赖、可离线运行，支持键盘操作与最近计算记录。</p>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="计算器工作区">
+        <article class="calculator-card">
+          <div class="display" aria-label="计算器显示屏">
+            <div class="display-topline">
+              <span>当前计算</span>
+              <span class="status-dot"><i aria-hidden="true"></i> 本地运行</span>
+            </div>
+            <p class="expression" id="expression" aria-live="polite">准备计算</p>
+            <output class="result" id="display" aria-live="polite" aria-atomic="true">0</output>
+          </div>
+
+          <div class="keypad" id="keypad" aria-label="计算器按键">
+            <button type="button" class="key key--function" data-action="clear" aria-label="全部清除">
+              AC
+            </button>
+            <button type="button" class="key key--function" data-action="backspace" aria-label="删除最后一位">
+              ⌫
+            </button>
+            <button type="button" class="key key--function" data-action="percent" aria-label="百分比">
+              %
+            </button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="/"
+              aria-label="除以"
+              aria-pressed="false"
+            >
+              ÷
+            </button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="7">7</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="8">8</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="9">9</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="*"
+              aria-label="乘以"
+              aria-pressed="false"
+            >
+              ×
+            </button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="4">4</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="5">5</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="6">6</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="-"
+              aria-label="减去"
+              aria-pressed="false"
+            >
+              −
+            </button>
+
+            <button type="button" class="key key--number" data-action="digit" data-value="1">1</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="2">2</button>
+            <button type="button" class="key key--number" data-action="digit" data-value="3">3</button>
+            <button
+              type="button"
+              class="key key--operator"
+              data-action="operator"
+              data-value="+"
+              aria-label="加上"
+              aria-pressed="false"
+            >
+              +
+            </button>
+
+            <button type="button" class="key key--function" data-action="sign" aria-label="切换正负号">
+              ±
+            </button>
+            <button type="button" class="key key--number" data-action="digit" data-value="0">0</button>
+            <button type="button" class="key key--number" data-action="decimal" aria-label="小数点">.</button>
+            <button type="button" class="key key--equals" data-action="equals" aria-label="等于">=</button>
+          </div>
+
+          <p class="keyboard-hint">
+            键盘也可以直接输入
+            <kbd>Enter</kbd>
+            计算
+            <kbd>Esc</kbd>
+            清空
+          </p>
+        </article>
+
+        <aside class="history-card" aria-labelledby="history-title">
+          <div class="history-header">
+            <div>
+              <p class="eyebrow">RECENT</p>
+              <h2 id="history-title">最近记录</h2>
+            </div>
+            <button type="button" class="text-button" id="clear-history">清空记录</button>
+          </div>
+          <div class="history-empty" id="history-empty">
+            <span aria-hidden="true">↗</span>
+            <p>算完第一条结果后，记录会出现在这里。</p>
+          </div>
+          <ol class="history-list" id="history-list" aria-live="polite"></ol>
+          <div class="history-note">
+            <span aria-hidden="true">●</span>
+            记录只保存在当前浏览器中
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="calculator-engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
