@@ -77,6 +77,45 @@ button {
   margin-bottom: 34px;
 }
 
+.tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#theme-toggle {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+html.dark {
+  color-scheme: dark;
+  --canvas: #0c1719;
+  --paper: #19292c;
+  --ink: #eef8f4;
+  --muted: #b3c7c5;
+  --line: #395052;
+}
+
+.dark body { background: var(--canvas); }
+.dark .page-glow { opacity: 0.09; }
+.dark :is(.brand, .calculator-card, .history-card, kbd) {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.dark .key--number { background: #293c40; }
+.dark :is(.key--function, .history-empty span) {
+  background: #314e50;
+  color: #cff3ea;
+}
+.dark :is(.eyebrow, .text-button, .history-note) { color: #96d9c8; }
+
 .brand {
   display: inline-flex;
   align-items: center;

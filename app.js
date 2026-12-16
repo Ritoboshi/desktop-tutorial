@@ -2,6 +2,29 @@
   "use strict";
 
   const engine = window.CalculatorEngine;
+  const themeButton = document.querySelector("#theme-toggle");
+  const themeKey = "light-calc-theme";
+
+  function setTheme(dark) {
+    document.documentElement.classList.toggle("dark", dark);
+    themeButton.textContent = dark ? "☀ 浅色模式" : "☾ 深色模式";
+    themeButton.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
+  }
+
+  try {
+    setTheme(localStorage.getItem(themeKey) === "dark");
+  } catch {
+    setTheme(false);
+  }
+  themeButton.addEventListener("click", () => {
+    const dark = !document.documentElement.classList.contains("dark");
+    setTheme(dark);
+    try {
+      localStorage.setItem(themeKey, dark ? "dark" : "light");
+    } catch {
+      return;
+    }
+  });
   const STORAGE_KEY = "light-calc-history-v1";
   const MAX_HISTORY_ITEMS = 8;
 
@@ -120,7 +143,8 @@
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) {
+    if (event.ctrlKey || event.metaKey || event.altKey ||
+        (event.key === "Enter" && event.target === themeButton)) {
       return;
     }
 
